@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد الهوكات العراقية · @just_mela</title>
+<meta name="description" content="اكتب أي موضوع، وطلعلك هوكات عراقية جاهزة على ١٠ أنواع. تنسخها بضغطة وتحطها على أول فريم.">
+<meta property="og:title" content="مولّد الهوكات العراقية">
+<meta property="og:description" content="اكتب أي موضوع، وطلعلك هوكات عراقية جاهزة على ١٠ أنواع. تنسخها بضغطة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f13'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d9b45b'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #0d0f13; color: #f2efe9; font-family: "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; line-height: 1.7; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 36px 18px 120px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #8f887e; margin-bottom: 18px; }
+  .brand i { width: 9px; height: 9px; border-radius: 50%; background: #d9b45b; display: inline-block; }
+  h1 { font-size: clamp(26px, 6vw, 38px); line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .lead { color: #b9b1a6; font-size: clamp(15px, 2.2vw, 17px); margin: 0 0 24px; max-width: 58ch; }
+  .field { display: flex; gap: 10px; align-items: stretch; }
+  #topic { flex: 1; min-width: 0; background: #14171d; border: 1px solid #2c2f37; color: #f2efe9; border-radius: 12px; padding: 14px 16px; font-size: 17px; font-family: inherit; line-height: 1.5; }
+  #topic:focus { outline: none; border-color: #d9b45b; box-shadow: 0 0 0 3px rgba(217,180,91,.14); }
+  #topic::placeholder { color: #6f6a62; }
+  .go { background: #d9b45b; color: #14171d; border: 0; border-radius: 12px; padding: 0 20px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+  .go:hover { background: #f0cd7a; }
+  .go:active { transform: translateY(1px); }
+  .note { color: #b9764f; font-size: 13px; margin: 10px 0 0; min-height: 0; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 30px; align-items: center; }
+  .examples span.lbl { color: #8f887e; font-size: 13px; }
+  .ex { background: #14171d; border: 1px solid #262931; color: #d9b45b; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-family: inherit; cursor: pointer; }
+  .ex:hover { border-color: #3a3e48; background: #191d24; }
+  .head2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+  h2 { font-size: 17px; margin: 0; font-weight: 700; }
+  .count { color: #8f887e; font-size: 13px; }
+  .list { display: grid; gap: 12px; }
+  .hook { background: #14171d; border: 1px solid #23262d; border-radius: 16px; padding: 16px 16px 13px; }
+  .hook .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .badge { font-size: 12px; color: #d9b45b; border: 1px solid rgba(217,180,91,.35); background: rgba(217,180,91,.07); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .txt { font-size: 18px; line-height: 1.75; margin: 0 0 10px; word-wrap: break-word; }
+  .why { font-size: 12.5px; color: #8f887e; margin: 0 0 12px; }
+  .copy { background: transparent; border: 1px solid #2c2f37; color: #d9b45b; border-radius: 10px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; font-family: inherit; cursor: pointer; }
+  .copy:hover { background: #1c1f26; }
+  .copy.done { background: #d9b45b; border-color: #d9b45b; color: #14171d; }
+  .bar { position: fixed; inset-inline: 0; bottom: 0; background: rgba(13,15,19,.94); backdrop-filter: blur(8px); border-top: 1px solid #23262d; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); }
+  .bar .inner { max-width: 780px; margin: 0 auto; display: flex; gap: 10px; }
+  .bar button { flex: 1; padding: 13px 10px; border-radius: 12px; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
+  #again { background: #d9b45b; color: #14171d; border: 0; }
+  #again:hover { background: #f0cd7a; }
+  #copyAll { background: transparent; color: #d9b45b; border: 1px solid #2c2f37; }
+  #copyAll:hover { background: #171a20; }
+  #copyAll.done { background: #d9b45b; color: #14171d; border-color: #d9b45b; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #23262d; color: #8f887e; font-size: 13px; }
+  footer a { color: #d9b45b; text-decoration: none; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  footer a:hover { border-bottom: 1px solid rgba(217,180,91,.45); }
+  footer p { margin: 0 0 10px; }
+  .empty { color: #8f887e; font-size: 15px; background: #12151a; border: 1px dashed #2a2d35; border-radius: 14px; padding: 22px; text-align: center; }
+  @media (max-width: 460px) {
+    .field { flex-direction: column; }
+    .go { padding: 14px 20px; }
+    .txt { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><i></i> @just_mela</div>
+    <h1>مولّد الهوكات العراقية</h1>
+    <p class="lead">اكتب موضوعك — تصميم، طب، مطاعم، تدريس، رياضة، أي شي — ويطلعلك ١٠ هوكات بالعراقي، كل واحد بنوعه. تنسخه بضغطة وتحطه على أول فريم.</p>
+
+    <form class="field" id="form" autocomplete="off">
+      <input id="topic" type="text" inputmode="text" placeholder="شنو موضوعك؟" aria-label="الموضوع" maxlength="60">
+      <button class="go" type="submit">طلّع الهوكات</button>
+    </form>
+    <p class="note" id="note" aria-live="polite"></p>
+
+    <div class="examples">
+      <span class="lbl">جرّب:</span>
+      <button class="ex" type="button" data-t="تصميم">تصميم</button>
+      <button class="ex" type="button" data-t="طب أسنان">طب أسنان</button>
+      <button class="ex" type="button" data-t="مطاعم">مطاعم</button>
+      <button class="ex" type="button" data-t="تدريس">تدريس</button>
+      <button class="ex" type="button" data-t="رياضة">رياضة</button>
+      <button class="ex" type="button" data-t="تصوير">تصوير</button>
+      <button class="ex" type="button" data-t="برمجة">برمجة</button>
+    </div>
+
+    <div class="head2"><h2 id="resHead">الهوكات</h2><span class="count" id="resCount"></span></div>
+    <div class="list" id="list" aria-live="polite"></div>
+
+    <footer>
+      <p>الهوكات مكتوبة بالعراقي وجاهزة تنحط كنص. اكتبها مثل ما هي، ولا تطوّلها — الهوك الطويل يموت بأول ثانية.</p>
+      <p>الحساب: <a href="https://www.instagram.com/just_mela/" target="_blank" rel="noopener">@just_mela</a></p>
+      <p>المكتبة الكاملة (١٢٠ هوك + ملصقات وأصوات وانتقالات): <a href="https://files.instinct.com/9yztkxoyzj8e" target="_blank" rel="noopener">صفحة المكتبة</a></p>
+    </footer>
+  </main>
+
+  <div class="bar"><div class="inner">
+    <button id="again" type="button">هوكات جديدة</button>
+    <button id="copyAll" type="button">نسخ الكل</button>
+  </div></div>
+
+<script>
+//---GEN-START---
+var ARCH = [
+  {
+    name: 'السؤال',
+    why: 'السؤال يخلي المشاهد يجاوب براسه قبل ما يقرر يكمل.',
+    tpl: [
+      'شنو أكثر غلطة يسوّيها الناس {B}؟',
+      'تعرف شنو أكثر شي يجهله الناس عن {D}؟',
+      'شنو أول شي لازم تعرفه عن {D}؟',
+      'ليش الناس تتجنب {D}؟',
+      'شنو أكثر شي يفرق {B}؟',
+      'ليش ينفع {D} لناس وما ينفع لناس ثانية؟',
+      'تعرف ليش الناس تحچي عن {D} وما تجربه؟',
+      'شنو الفرق بين اللي تسمعه عن {D} واللي يصير؟',
+      'شنو آخر شي تعلمته عن {D}؟',
+      'تعرف شكد تغيّر مفهوم {D} هذي السنين؟'
+    ],
+    bank: [
+      'ليش يبين {D} صعب قبل ما تبدأ بيه؟',
+      'شنو الشي الوحيد اللي لازم تعرفه عن {D} قبل ما تبدأ؟',
+      'شنو الغلطة اللي يسوّيها الكل {B} وما أحد يعترف بيها؟',
+      'تعرف شنو يخلي الناس تثق بواحد يحچي عن {D}؟',
+      'شنو السؤال اللي يسأله الكل عن {D} وما أحد يجاوب عليه؟'
+    ]
+  },
+  {
+    name: 'فجوة الفضول',
+    why: 'تحچي عن شي وتخلي الشي نفسه برّا الفريم، فالمشاهد يبقى حتى يشوفه.',
+    tpl: [
+      'أكو شي {B} ما أحد يحچي عنه، وهو أول شي.',
+      'غلطة {B} يسوّيها الكل، وما يحس بيها إلا بعدين.',
+      'سبب واحد يخلي الناس تترك {D}، وما هو الوقت.',
+      'أكو تفصيلة صغيرة {B} تغيّر كل شي.',
+      'الشي اللي ما تحسبه {B} هو اللي يحدد النتيجة.',
+      'هذا الشي {B} ما يخبرك بيه أحد.',
+      'أكو معلومة عن {D} تسمعها كل يوم، وهي غلط.',
+      'أغلب اللي يعرفونه عن {D} نصه مو صحيح.',
+      'أكو قاعدة وحدة {B} تحل نص المشاكل.',
+      'هذا اللي يصير {B} وما تشوفه بعينك.'
+    ],
+    bank: [
+      'التفصيلة اللي {B} ما أحد يلاحظها هي اللي تفرق.',
+      'أكو شي {B} تسويه كل يوم، وهو سبب تعبك.',
+      'نص اللي تعرفه عن {D} جاءك من ناس ما جرّبوه.',
+      'أكو خطوة {B} ما أحد يحچي عنها، وهي اللي توصل.',
+      'أول ٣ ثواني من أي فيديو عن {D} تقرر كل شي.'
+    ]
+  },
+  {
+    name: 'المعاكس',
+    why: 'تمشي عكس اللي يعرفه الجمهور، فيوقف يتأكد إذا كلامك صح.',
+    tpl: [
+      'أكثر شي يضر {B} مو الجهل، هو المعلومة الغلط.',
+      'ما كل اللي تعرفه عن {D} صح، وبعضه يضرك.',
+      'أكثر نصيحة عن {D} سمعتها كانت غلط.',
+      'ما كل ترند {B} يستاهل تجربه.',
+      'البساطة {B} مو ضعف.',
+      'الغالي {B} مو دليل إنه أحسن.',
+      'المشكلة مو {B}، المشكلة إنك ما تعرف من وين تبدأ.',
+      'لا تنتظر الوقت المناسب، ابدأ {B} هسه.',
+      'أكثر شي يوقفك {B} مو الموهبة، المقارنة.',
+      'مو كل من يحچي عن {D} جرّبه.'
+    ],
+    bank: [
+      'ما تحتاج تحترف {D} عشان تبدأ تفهمه.',
+      'المشكلة مو نقص المعلومات عن {D}، المشكلة الزيادة.',
+      'الطويل {B} مو أسوأ من القصير، بس يحتاج أذكى.',
+      '{D} مو للكل، وهذا مو عيب.',
+      'أكثر غلطة {B} إنك تنتظر توصل للكمال قبل ما تنشر.'
+    ]
+  },
+  {
+    name: 'الرقم',
+    why: 'الرقم يعطي وعد بالوقت: المشاهد يعرف شكد راح ياخذ عليه.',
+    tpl: [
+      '٣ ثواني، وهذا كل وقتك تمسك المشاهد بفيديو عن {D}.',
+      '٥ أشياء لازم تعرفها عن {D}.',
+      '٣ غلطات {B}، وواحدة منها يسوّيها الكل.',
+      '٩٠٪ من اللي يبدأون {B} يوقفون بنفس المكان.',
+      '٧ أيام، وهذا كل وقت تحتاجه تبدأ {B}.',
+      '٢ نصيحتين عن {D}، والباقي حشو.',
+      '١٠ كلمات تكفي تعرّف بيها {D}.',
+      '٦٠ ثانية عن {D} توفر عليك سنة.',
+      '٣ أشياء تفصل اللي يعرف {D} عن اللي يظن إنه يعرفه.',
+      '٤ أسئلة تسألها قبل ما تبدأ {B}.'
+    ],
+    bank: [
+      '١٢ معلومة عن {D}، وأهمها آخر واحدة.',
+      'صفر فايدة من {D} إذا ما طبقت شي منه.',
+      '٣ أسئلة عن {D} ما أحد يجاوبها.',
+      'سنتين تفكير {B}، و٣ ثواني تغيّر كل شي.',
+      '٩ من ١٠ من اللي يحچون عن {D} ما جرّبوه.'
+    ]
+  },
+  {
+    name: 'الوعد المباشر',
+    why: 'تقول له شنو راح يطلع منه. أوضح نوع، وأسرع واحد يفهمه.',
+    tpl: [
+      'بثلاث دقايق تعرف أساسيات {D}.',
+      'هذا الفيديو يخليك تفهم {D} بلا حشو.',
+      'أعطيك ٣ أشياء عن {D} ما تلقاها بمكان ثاني.',
+      'بعد هذا الفيديو، ما راح يبين {D} صعب.',
+      'من هسه، ما راح تحتار {B}.',
+      'بجملة وحدة تفهم شنو يعني {D}.',
+      'بعشر دقايق تعرف من وين تبدأ {B}.',
+      'هذا الفيديو يخليك تقرر إذا تدخل بـ{D} أو لا.',
+      'أعطيك الطريقة اللي تختصر عليك نص وقت {D}.',
+      'بخطوتين تحوّل اللي تعرفه عن {D} لشي ينشاف.'
+    ],
+    bank: [
+      'من اليوم، كل شي تتعلمه عن {D} يبقى ببالك.',
+      'بعد هذا الفيديو، تعرف تحچي عن {D} بثقة.',
+      'بثلاث خطوات تعرف إذا المعلومات اللي عندك عن {D} صح.',
+      'هذا الفيديو يخليك تجاوب أي سؤال عن {D}.',
+      'بعد ٦٠ ثانية، تعرف شنو أول خطوة {B}.'
+    ]
+  },
+  {
+    name: 'POV',
+    why: 'تحط المشاهد بمكانك، فيحس إنه مو لحاله.',
+    tpl: [
+      'POV: أول مرة تجرب {D} وتحس إنك لقيت شي.',
+      'POV: الكل يسألك عن {D}، وأنت بعدك تتعلم.',
+      'POV: عرفت معلومة عن {D} وصرت ما تسكت عنها.',
+      'POV: سنين تسمع عن {D}، وأول مرة تجربه.',
+      'POV: واحد سألك عن {D} وما عرفت تجاوب.',
+      'POV: جربت {D} مرة، وصار أسلوب حياة.',
+      'POV: تعبت {B} وما أحد شاف.',
+      'POV: وقفت فترة عن {D}، ورجعت أقوى.',
+      'POV: لقيت أول شي {B} ينفعك فعلاً.',
+      'POV: أول مرة تسمع صوتك بفيديو عن {D}.'
+    ],
+    bank: [
+      'POV: صارلك سنة تسمع عن {D}، وتوّك تجربه.',
+      'POV: واحد من أهلك سألك عن {D}، وما عرفت من وين تبدأ.',
+      'POV: شفت واحد يشتغل {B} أحسن منك، وهو مبتدئ.',
+      'POV: فتحت فيديو قديم عن {D}، وشفت شكد تطورت.',
+      'POV: عندك ٣ أفكار عن {D}، وما نشرت ولا واحدة.'
+    ]
+  },
+  {
+    name: 'الدليل',
+    why: 'تشيل الشك: قبل وبعد ونتيجة، مو كلام.',
+    tpl: [
+      'جربت {D} بطريقتين، وهذا الفرق.',
+      'جربت {D} شهر كامل، وهذي النتيجة.',
+      'قارنت ٣ معلومات عن {D}، وهذي الصح.',
+      'هذي الأرقام عن {D}، مو من مقالة.',
+      'صوّرت الشاشة، وهذا اللي صار بالضبط {B}.',
+      'قبل وبعد {B}، بلا حشو.',
+      'سألت ٥ أشخاص يعرفون {D}، وكلهم قالوا نفس الشي.',
+      'طبقت نصيحة عن {D}، وهذا اللي صار.',
+      'شفت نفس الغلطة عند كل من يحچي عن {D}، ونفس السبب.',
+      'هذا اللي صار لما جربت {D} على الطريقة القديمة.'
+    ],
+    bank: [
+      'هذا الدليل إنه اللي تسمعه عن {D} مو كله صح.',
+      'خذت قبل وبعد من تجربة حقيقية {B}.',
+      'سويت نفس الشي مرتين {B}، والفرق كان واضح.',
+      'هذي نتيجة ٣٠ يوم من {D}، بالأرقام.',
+      'جربت أسوأ نصيحة عن {D}، وهذا اللي صار.'
+    ]
+  },
+  {
+    name: 'الاعتراف',
+    why: 'غلطة تعترف بيها تربح ثقة أسرع من أي نصيحة.',
+    tpl: [
+      'أول سنة {B}، خفت أقول «ما أعرف».',
+      'غلطة سويتها {B}، وما راح أسويها مرة ثانية.',
+      'كنت أظن {D} شي بسيط، وطلع أعمق مما توقعت.',
+      'سنتين وأنا أظن الموهبة هي كل شي {B}. مو هي.',
+      'كنت أظن الناس ما تحب {D}. الناس ما تفهمه.',
+      'خفت أحچي عن {D} سنة كاملة، وهذا أكبر غلط سويته.',
+      'كنت أشتغل {B} بلا خطة، وسميته اجتهاد.',
+      'تعلمت أقول «ما أعرف» {B} متأخر، وهذا كلفني.',
+      'كنت أسمع عن {D} سنوات، وأول مرة أفهمه صح.',
+      'أول فيديو نشرته عن {D}، حذفته بعد ساعة.'
+    ],
+    bank: [
+      'كنت أظن {D} مو إلي، وجربته وندمت على التأخير.',
+      'أول مرة جربت {D} سويت كل غلطة ممكنة.',
+      'ما أحد كلّمني عن {D}، تعلمته من الغلط.',
+      'ضيعت سنة على معلومات غلط عن {D}.',
+      'كنت أشرح {D} لناس وأنا نص معلوماتي غلط.'
+    ]
+  },
+  {
+    name: 'النفي',
+    why: 'تبدأ بـ«ما» فتشيل الحاجز اللي عند المشاهد قبل ما تشرح.',
+    tpl: [
+      'ما تحتاج تكون خبير {B} عشان تبدأ.',
+      'مو كل شي تسمعه عن {D} صحيح.',
+      'ما أكو شي {B} يرضي الكل.',
+      'ما تنتظر الوقت المناسب، ابدأ {B} هسه.',
+      'ما تحتاج تفهم كل شي عن {D}، افهم أساسه.',
+      'ما راح ينفعك اللي تعرفه عن {D} إذا ما طبقته.',
+      'ما أحد راح يخبرك بهذا عن {D}، وهو أول شي.',
+      'ما تصدق إنه هذي التفصيلة الصغيرة {B} تغيّر كل شي.',
+      'ما تحتاج ١٠٠ مصدر عن {D}، تحتاج مصدر واحد زين.',
+      'ما تكفي المعرفة عن {D}، لازم تجربة.'
+    ],
+    bank: [
+      'ما كل اللي ينشر عن {D} يستاهل وقتك.',
+      'ما تحتاج إذن من أحد تبدأ {B}.',
+      'ما تأجل {D}، الوقت ما يرجع.',
+      'ما تحتاج تشرح كل شي عن {D}، اشرح شي واحد زين.',
+      'ما أكو طريق سريع {B}، أكو طريق مرتب.'
+    ]
+  },
+  {
+    name: 'النداء المباشر',
+    why: 'تسمّي الجمهور بأول كلمة، واللي يشوف نفسه بالنص يوقف.',
+    tpl: [
+      'يا من يهتم {B}، هذا إلك.',
+      'إذا أنت {B}، هذا الفيديو إلك.',
+      'كل من يشتغل {B} لازم يعرف هذا.',
+      'إذا تحب {D}، راح تعرف شنو أعني.',
+      'هذا مو للمحترفين {B} بس، هذا لكل واحد يبدأ.',
+      'يا مبتدئ {B}، لا تكرر غلطتي.',
+      'كل من يبدأ {B} يحتاج يسمع هذا.',
+      'أنت تحسب اللي تعرفه عن {D} يكفي؟ ما يكفي.',
+      'كل من تعب {B} وما شاف نتيجة، هذا إلك.',
+      'يا من يحچي عن {D} وما يشتغل بيه، اسمع.'
+    ],
+    bank: [
+      'إذا {D} هو الشي اللي تفكر بيه كل يوم، هذا إلك.',
+      'كل من يسأل عن {D} وما يلقى جواب، هذا الفيديو إله.',
+      'إذا تعبت من كثر ما تسمع عن {D} بلا فايدة، اسمع هذا.',
+      'يا من تبدأ {B}، وقتك أغلى من أي شي.',
+      'كل واحد يحب {D} ويعرف إنه بعد ما وصله، هذا إلك.'
+    ]
+  }
+];
+
+var NUM = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+
+function topicForms(raw) {
+  var t = String(raw == null ? '' : raw).trim();
+  t = t.replace(/[\u200f\u200e]/g, '').replace(/\s+/g, ' ');
+  t = t.replace(/^[\s"'«»\u201c\u201d]+|[\s"'«»\u201c\u201d]+$/g, '');
+  t = t.replace(/[.،,!?؟:;؛]+$/g, '').trim();
+  var words = t ? t.split(' ') : [];
+  if (words.length > 5) { words = words.slice(0, 5); t = words.join(' '); }
+  var hasArabic = /[\u0600-\u06FF]/.test(t);
+  var D, B;
+  if (!t) {
+    D = 'موضوعك';
+    B = 'موضوعك';
+  } else if (!hasArabic || words.length > 1) {
+    D = t;
+    B = 'بمجال ' + t;
+  } else if (/^ال/.test(t)) {
+    D = t;
+    B = 'ب' + t;
+  } else {
+    D = 'ال' + t;
+    B = 'بال' + t;
+  }
+  return { T: t || 'موضوعك', D: D, B: B, N: 'عن ' + D };
+}
+
+function fill(line, forms) {
+  return line
+    .replace(/\{D\}/g, forms.D)
+    .replace(/\{B\}/g, forms.B)
+    .replace(/\{N\}/g, forms.N)
+    .replace(/\{T\}/g, forms.T);
+}
+
+function makeGen(rnd) {
+  var decks = [];
+  function nextFrom(i) {
+    var pool = ARCH[i].tpl.concat(ARCH[i].bank);
+    if (!decks[i] || !decks[i].length) {
+      decks[i] = pool.slice();
+      for (var k = decks[i].length - 1; k > 0; k--) {
+        var j = Math.floor(rnd() * (k + 1));
+        var tmp = decks[i][k]; decks[i][k] = decks[i][j]; decks[i][j] = tmp;
+      }
+    }
+    return decks[i].pop();
+  }
+  return function generate(raw) {
+    var forms = topicForms(raw);
+    var out = [];
+    for (var i = 0; i < ARCH.length; i++) {
+      var line = fill(nextFrom(i), forms);
+      var guard = 0;
+      while (out.some(function (o) { return o.text === line; }) && guard < 20) {
+        line = fill(nextFrom(i), forms);
+        guard++;
+      }
+      out.push({ type: NUM[i] + '. ' + ARCH[i].name, why: ARCH[i].why, text: line });
+    }
+    return { forms: forms, hooks: out };
+  };
+}
+//---GEN-END---
+
+var generate = makeGen(Math.random);
+var last = [];
+var lastTopic = '';
+
+var listEl = document.getElementById('list');
+var noteEl = document.getElementById('note');
+var headEl = document.getElementById('resHead');
+var countEl = document.getElementById('resCount');
+var inputEl = document.getElementById('topic');
+
+function render(res, topic) {
+  last = res.hooks;
+  lastTopic = topic;
+  listEl.innerHTML = '';
+  res.hooks.forEach(function (h) {
+    var card = document.createElement('div');
+    card.className = 'hook';
+    var top = document.createElement('div');
+    top.className = 'top';
+    var badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = h.type;
+    top.appendChild(badge);
+    card.appendChild(top);
+    var p = document.createElement('p');
+    p.className = 'txt';
+    p.textContent = h.text;
+    card.appendChild(p);
+    var why = document.createElement('p');
+    why.className = 'why';
+    why.textContent = h.why;
+    card.appendChild(why);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy';
+    btn.textContent = 'نسخ';
+    btn.addEventListener('click', function () {
+      copyText(h.text).then(function (ok) {
+        if (!ok) return;
+        btn.textContent = 'تم النسخ';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'نسخ'; btn.classList.remove('done'); }, 1400);
+      });
+    });
+    card.appendChild(btn);
+    listEl.appendChild(card);
+  });
+  headEl.textContent = 'هوكات عن: ' + (topic || 'موضوعك');
+  countEl.textContent = '١٠ هوكات · ١٠ أنواع';
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+
+function legacyCopy(text) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function run() {
+  var raw = inputEl.value.trim();
+  noteEl.textContent = '';
+  if (!raw) {
+    listEl.innerHTML = '<div class="empty">اكتب موضوعك فوق، وبعدها اضغط «طلّع الهوكات».</div>';
+    headEl.textContent = 'الهوكات';
+    countEl.textContent = '';
+    last = [];
+    lastTopic = '';
+    inputEl.focus();
+    return;
+  }
+  var words = raw.split(/\s+/).length;
+  var res = generate(raw);
+  if (words > 5) noteEl.textContent = 'الموضوع طويل — اختصرته على أول ٥ كلمات حتى الهوك يبقى طبيعي.';
+  else if (/^[A-Za-z0-9\s\.\-#&+]+$/.test(raw)) noteEl.textContent = '';
+  render(res, res.forms.T);
+}
+
+document.getElementById('form').addEventListener('submit', function (e) { e.preventDefault(); run(); });
+
+document.getElementById('again').addEventListener('click', function () {
+  if (!inputEl.value.trim()) { inputEl.focus(); noteEl.textContent = 'اكتب موضوعك الأول.'; return; }
+  run();
+});
+
+document.getElementById('copyAll').addEventListener('click', function () {
+  var btn = this;
+  if (!last.length) { noteEl.textContent = 'ما أكو هوكات بعد — اكتب موضوعك.'; inputEl.focus(); return; }
+  var body = 'هوكات عن: ' + lastTopic + '\n\n' + last.map(function (h) { return h.type + '\n' + h.text; }).join('\n\n');
+  copyText(body).then(function (ok) {
+    if (!ok) { noteEl.textContent = 'النسخ ما اشتغل — اختر النص وانسخه بيدك.'; return; }
+    btn.textContent = 'تم النسخ';
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = 'نسخ الكل'; btn.classList.remove('done'); }, 1400);
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll('.ex'), function (b) {
+  b.addEventListener('click', function () {
+    inputEl.value = b.getAttribute('data-t');
+    run();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+listEl.innerHTML = '<div class="empty">اكتب موضوعك فوق، وبعدها اضغط «طلّع الهوكات».</div>';
+</script>
+</body>
+</html>
