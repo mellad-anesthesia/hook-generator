@@ -134,7 +134,7 @@ function topicForms(raw) {
   else if (!hasArabic || words.length > 1) { D = t; B = 'بمجال ' + t; F = 'في مجال ' + t; }
   else if (/^ال/.test(t)) { D = t; B = 'ب' + t; F = 'في ' + t; }
   else { D = 'ال' + t; B = 'بال' + t; F = 'في ال' + t; }
-  return { T: t || 'موضوعك', D: D, B: B, F: F, N: 'عن ' + D };
+  return { T: t || 'موضوعك', D: D, B: B, F: F, N: 'عن ' + D, C: topicCore(t) };
 }
 
 function fill(line, forms) {
@@ -146,20 +146,55 @@ function fill(line, forms) {
     .replace(/\{T\}/g, forms.T);
 }
 
+function topicCore(t) {
+  var c = String(t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/^\u0627\u0644/, '');
+  return c.replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').toLowerCase();
+}
+
+function normWord(w) {
+  var x = w.replace(/^(\u0648\u0627\u0644|\u0641\u0627\u0644|\u0628\u0627\u0644|\u0643\u0627\u0644|\u0644\u0644|\u0627\u0644|\u0648|\u0641|\u0628|\u0644|\u0643)/, '');
+  return x.replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').toLowerCase();
+}
+
+function coreCount(line, core) {
+  if (!core) return 0;
+  var tokens = line.split(/[^\u0621-\u064A\u0660-\u0669A-Za-z0-9]+/);
+  var n = 0;
+  for (var i = 0; i < tokens.length; i++) {
+    if (!tokens[i]) continue;
+    if (tokens[i].toLowerCase() === core || normWord(tokens[i]) === core) n++;
+  }
+  return n;
+}
+
 function makeGen(rnd) {
   var decks = {};
-  function nextFrom(reg, i) {
+  function shuffle(a) {
+    for (var k = a.length - 1; k > 0; k--) {
+      var j = Math.floor(rnd() * (k + 1));
+      var t = a[k]; a[k] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function draw(reg, i, forms, out) {
     var a = REG[reg].arch[i];
     var pool = a.tpl.concat(a.bank);
     var key = reg + i;
-    if (!decks[key] || !decks[key].length) {
-      decks[key] = pool.slice();
-      for (var k = decks[key].length - 1; k > 0; k--) {
-        var j = Math.floor(rnd() * (k + 1));
-        var tmp = decks[key][k]; decks[key][k] = decks[key][j]; decks[key][j] = tmp;
-      }
+    if (!decks[key] || !decks[key].length) decks[key] = shuffle(pool.slice());
+    for (var tries = 0; tries < 40; tries++) {
+      if (!decks[key].length) decks[key] = shuffle(pool.slice());
+      var raw = decks[key].shift();
+      var cand = fill(raw, forms);
+      var dup = coreCount(cand, forms.C) >= 2;
+      var repeated = out.some(function (o) { return o.text === cand; });
+      if (dup || repeated) { decks[key].push(raw); continue; }
+      return cand;
     }
-    return decks[key].pop();
+    for (var k = 0; k < pool.length; k++) {
+      var c2 = fill(pool[k], forms);
+      if (coreCount(c2, forms.C) <= 1) return c2;
+    }
+    return fill(pool[0], forms);
   }
   return function generate(raw, reg) {
     if (!REG[reg]) reg = 'msa';
@@ -167,13 +202,7 @@ function makeGen(rnd) {
     var out = [];
     for (var i = 0; i < REG[reg].arch.length; i++) {
       var a = REG[reg].arch[i];
-      var line = fill(nextFrom(reg, i), forms);
-      var guard = 0;
-      while (out.some(function (o) { return o.text === line; }) && guard < 20) {
-        line = fill(nextFrom(reg, i), forms);
-        guard++;
-      }
-      out.push({ type: NUM[i] + '. ' + a.name, why: a.why, text: line });
+      out.push({ type: NUM[i] + '. ' + a.name, why: a.why, text: draw(reg, i, forms, out) });
     }
     return { forms: forms, hooks: out };
   };
