@@ -17,6 +17,7 @@
   .wrap { max-width: 780px; margin: 0 auto; padding: 36px 18px 120px; }
   .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #8f887e; margin-bottom: 18px; }
   .brand i { width: 9px; height: 9px; border-radius: 50%; background: #d9b45b; display: inline-block; }
+  .brand .handle { direction: ltr; unicode-bidi: isolate; font-variant-ligatures: none; }
   h1 { font-size: clamp(26px, 6vw, 38px); line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
   .lead { color: #b9b1a6; font-size: clamp(15px, 2.2vw, 17px); margin: 0 0 24px; max-width: 58ch; }
   .field { display: flex; gap: 10px; align-items: stretch; }
@@ -65,7 +66,7 @@
 </head>
 <body>
   <main class="wrap">
-    <div class="brand"><i></i> @just_mela</div>
+    <div class="brand"><i></i> <span class="handle" dir="ltr">@just_mela</span></div>
     <h1>مولّد الهوكات العراقية</h1>
     <p class="lead">اكتب موضوعك: تصميم، طب، مطاعم، تدريس، رياضة، أي شي. يطلعلك ١٠ هوكات بالعراقي، كل واحد بنوعه، تنسخه بضغطة وتحطه على أول فريم.</p>
 
