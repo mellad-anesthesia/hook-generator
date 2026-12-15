@@ -67,7 +67,7 @@
   <main class="wrap">
     <div class="brand"><i></i> @just_mela</div>
     <h1>مولّد الهوكات العراقية</h1>
-    <p class="lead">اكتب موضوعك — تصميم، طب، مطاعم، تدريس، رياضة، أي شي — ويطلعلك ١٠ هوكات بالعراقي، كل واحد بنوعه. تنسخه بضغطة وتحطه على أول فريم.</p>
+    <p class="lead">اكتب موضوعك: تصميم، طب، مطاعم، تدريس، رياضة، أي شي. يطلعلك ١٠ هوكات بالعراقي، كل واحد بنوعه، تنسخه بضغطة وتحطه على أول فريم.</p>
 
     <form class="field" id="form" autocomplete="off">
       <input id="topic" type="text" inputmode="text" placeholder="شنو موضوعك؟" aria-label="الموضوع" maxlength="60">
@@ -90,7 +90,7 @@
     <div class="list" id="list" aria-live="polite"></div>
 
     <footer>
-      <p>الهوكات مكتوبة بالعراقي وجاهزة تنحط كنص. اكتبها مثل ما هي، ولا تطوّلها — الهوك الطويل يموت بأول ثانية.</p>
+      <p>الهوكات مكتوبة بالعراقي وجاهزة تنحط كنص. اكتبها مثل ما هي، ولا تطوّلها. الهوك الطويل يموت بأول ثانية.</p>
       <p>الحساب: <a href="https://www.instagram.com/just_mela/" target="_blank" rel="noopener">@just_mela</a></p>
       <p>المكتبة الكاملة (١٢٠ هوك + ملصقات وأصوات وانتقالات): <a href="https://files.instinct.com/9yztkxoyzj8e" target="_blank" rel="noopener">صفحة المكتبة</a></p>
     </footer>
@@ -490,7 +490,7 @@ function run() {
   }
   var words = raw.split(/\s+/).length;
   var res = generate(raw);
-  if (words > 5) noteEl.textContent = 'الموضوع طويل — اختصرته على أول ٥ كلمات حتى الهوك يبقى طبيعي.';
+  if (words > 5) noteEl.textContent = 'الموضوع طويل، فاختصرته على أول ٥ كلمات حتى الهوك يبقى طبيعي.';
   else if (/^[A-Za-z0-9\s\.\-#&+]+$/.test(raw)) noteEl.textContent = '';
   render(res, res.forms.T);
 }
@@ -504,10 +504,10 @@ document.getElementById('again').addEventListener('click', function () {
 
 document.getElementById('copyAll').addEventListener('click', function () {
   var btn = this;
-  if (!last.length) { noteEl.textContent = 'ما أكو هوكات بعد — اكتب موضوعك.'; inputEl.focus(); return; }
+  if (!last.length) { noteEl.textContent = 'ما أكو هوكات بعد، اكتب موضوعك.'; inputEl.focus(); return; }
   var body = 'هوكات عن: ' + lastTopic + '\n\n' + last.map(function (h) { return h.type + '\n' + h.text; }).join('\n\n');
   copyText(body).then(function (ok) {
-    if (!ok) { noteEl.textContent = 'النسخ ما اشتغل — اختر النص وانسخه بيدك.'; return; }
+    if (!ok) { noteEl.textContent = 'النسخ ما اشتغل، اختر النص وانسخه بيدك.'; return; }
     btn.textContent = 'تم النسخ';
     btn.classList.add('done');
     setTimeout(function () { btn.textContent = 'نسخ الكل'; btn.classList.remove('done'); }, 1400);
